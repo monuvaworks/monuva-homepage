@@ -23,7 +23,7 @@ export default function Hero() {
   const planetY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -120]);
 
   return (
-    <section ref={ref} id="top" className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden">
+    <section ref={ref} id="top" className="grain relative isolate flex min-h-[100svh] flex-col overflow-clip">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_50%_0%,#151033_0%,#07090F_55%)]" />
       <StarField />
 

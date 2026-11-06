@@ -15,7 +15,7 @@ export default function Labs() {
   const [blockshot, consolent, ...building] = products;
 
   return (
-    <section id="labs" className="relative overflow-hidden py-28 md:py-40">
+    <section id="labs" className="relative overflow-clip py-28 md:py-40">
       <div className="pointer-events-none absolute -left-40 top-40 size-[520px] rounded-full bg-cyan/10 blur-[120px]" />
       <div className="gutter relative mx-auto max-w-[1400px]">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">

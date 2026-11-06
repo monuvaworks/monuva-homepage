@@ -1,3 +1,7 @@
+export const contactEmail = "contact@monuvaworks.com";
+
+export const inquiryTypes = ["영상 제작 · 뮤직비디오", "게임 · Roblox", "도구 · 소프트웨어 개발", "기타 협업"];
+
 export const links = {
   youtube: "https://www.youtube.com/@JNote",
   radio: "https://www.youtube.com/@JNoteRadio",

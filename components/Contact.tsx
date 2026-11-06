@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 import StarField from "./StarField";
 import { BrandSymbol } from "./Logo";
+import Inquiry from "./Inquiry";
 import { links } from "@/lib/content";
 
 const doors = [
@@ -13,7 +14,7 @@ const doors = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="grain relative isolate overflow-hidden py-32 md:py-48">
+    <section id="contact" className="grain relative isolate overflow-clip py-32 md:py-48">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_100%,#1B1440_0%,#07090F_70%)]" />
       <StarField density={0.00012} />
       <div className="animate-orbit pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.05] motion-reduce:animate-none">
@@ -39,11 +40,18 @@ export default function Contact() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mx-auto mt-8 max-w-[34rem] text-lg leading-[1.8] text-fg-2">
-            협업, 외주, 함께 실험하고 싶은 아이디어가 있다면 가장 편한 문으로 들어오세요.
+            영상·게임·도구 협업과 외주를 환영합니다. 만들고 싶은 것을 알려 주시면 직접 읽고 답장드립니다.
           </p>
         </Reveal>
 
-        <div className="mx-auto mt-16 grid max-w-6xl gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal delay={0.12}>
+          <Inquiry />
+        </Reveal>
+
+        <Reveal>
+          <p className="eyebrow mb-6 mt-24">또는 채널에서 먼저 만나 보기</p>
+        </Reveal>
+        <div className="mx-auto grid max-w-6xl gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
           {doors.map((d, i) => (
             <Reveal key={d.name} delay={0.08 * i}>
               <a

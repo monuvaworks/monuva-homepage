@@ -50,7 +50,7 @@ export default function Nav() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contact"
+            href="#inquiry"
             className="hidden rounded-full bg-fg px-4 py-2 text-[13px] font-semibold text-ink transition-transform hover:scale-[1.03] sm:inline-flex"
           >
             함께 만들기
@@ -94,6 +94,13 @@ export default function Nav() {
                 </motion.li>
               ))}
             </ul>
+            <a
+              href="#inquiry"
+              onClick={() => setOpen(false)}
+              className="mt-8 flex w-full items-center justify-center rounded-full bg-fg py-4 font-semibold text-ink"
+            >
+              협업 문의하기
+            </a>
             <div className="mt-8 flex gap-3 text-sm text-fg-2">
               <a href={links.youtube} target="_blank" rel="noreferrer">YouTube</a>
               <a href={links.radio} target="_blank" rel="noreferrer">Radio</a>

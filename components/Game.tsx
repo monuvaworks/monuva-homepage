@@ -17,7 +17,7 @@ export default function Game() {
   const clip = useTransform(scrollYProgress, [0, 0.45], reduce ? ["inset(0% 0% 0% 0% round 28px)", "inset(0% 0% 0% 0% round 28px)"] : ["inset(8% 6% 8% 6% round 40px)", "inset(0% 0% 0% 0% round 28px)"]);
 
   return (
-    <section id="game" className="relative overflow-hidden bg-[radial-gradient(90%_60%_at_50%_0%,rgba(255,179,71,0.10),transparent_70%)] py-28 md:py-40">
+    <section id="game" className="relative overflow-clip bg-[radial-gradient(90%_60%_at_50%_0%,rgba(255,179,71,0.10),transparent_70%)] py-28 md:py-40">
       <div className="gutter mx-auto max-w-[1400px]">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
