@@ -5,6 +5,7 @@ import { links } from "@/lib/content";
 
 const doors = [
   { name: "YouTube", handle: "@JNote", text: "새 영화와 실험이 가장 먼저 올라옵니다.", href: links.youtube, color: "#FF5CA8" },
+  { name: "Radio", handle: "@JNoteRadio", text: "작업할 때, 쉴 때 틀어 두는 플레이리스트.", href: links.radio, color: "#E9C98B" },
   { name: "Roblox", handle: "등불지기", text: "친구들과 다섯 번의 밤을 버텨 보세요.", href: links.roblox, color: "#FFB347" },
   { name: "GitHub", handle: "monuvaworks", text: "코드를 보고, 이슈를 열고, 같이 고쳐요.", href: links.github, color: "#00D4FF" },
 ];
@@ -34,7 +35,7 @@ export default function Contact() {
           </p>
         </Reveal>
 
-        <div className="mx-auto mt-16 grid max-w-5xl gap-3 text-left md:grid-cols-3">
+        <div className="mx-auto mt-16 grid max-w-6xl gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
           {doors.map((d, i) => (
             <Reveal key={d.name} delay={0.08 * i}>
               <a

@@ -7,10 +7,10 @@ const houses = [
     tag: "Story · Picture · Sound",
     accent: "from-violet via-pink to-amber",
     glow: "bg-pink/20",
-    text: "이야기를 쓰고, 화면과 소리로 완성합니다. AI 단편영화와 뮤직비디오, 트레일러, 그리고 친구와 함께 들어가 노는 게임 세계까지.",
+    text: "이야기를 쓰고, 화면과 소리로 완성합니다. AI 단편영화와 뮤직비디오, 하루의 분위기를 바꾸는 플레이리스트, 그리고 친구와 함께 들어가 노는 게임 세계까지.",
     items: [
       { icon: Clapperboard, label: "단편영화 · 트레일러" },
-      { icon: Music2, label: "뮤직비디오" },
+      { icon: Music2, label: "뮤직비디오 · 플레이리스트" },
       { icon: Gamepad2, label: "Roblox 게임" },
     ],
   },

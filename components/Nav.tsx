@@ -96,6 +96,7 @@ export default function Nav() {
             </ul>
             <div className="mt-8 flex gap-3 text-sm text-fg-2">
               <a href={links.youtube} target="_blank" rel="noreferrer">YouTube</a>
+              <a href={links.radio} target="_blank" rel="noreferrer">Radio</a>
               <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>
               <a href={links.roblox} target="_blank" rel="noreferrer">Roblox</a>
             </div>

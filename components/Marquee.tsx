@@ -1,6 +1,7 @@
 const items = [
   "AI Short Film",
   "Music Video",
+  "Mood Playlists",
   "Roblox Experience",
   "Cinematic Trailer",
   "3D Previz",

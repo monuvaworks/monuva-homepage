@@ -5,13 +5,15 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Play, X, ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
-import { channelStats, links, videos, type Video } from "@/lib/content";
+import { channelStats, links, radio, videos, type Video } from "@/lib/content";
 
 const kinds = ["전체", "단편영화", "트레일러·광고", "뮤직비디오", "모델 실험"] as const;
 
+type Playing = { id: string; title: string };
+
 export default function Channel() {
   const [kind, setKind] = useState<(typeof kinds)[number]>("전체");
-  const [playing, setPlaying] = useState<Video | null>(null);
+  const [playing, setPlaying] = useState<Playing | null>(null);
   const list = useMemo(() => (kind === "전체" ? videos : videos.filter((v) => v.kind === kind)), [kind]);
   const [lead, ...rest] = list;
 
@@ -32,7 +34,7 @@ export default function Channel() {
       <div className="gutter relative mx-auto max-w-[1400px]">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-end">
           <div>
-            <Reveal><p className="eyebrow mb-6">03 — Channel · YouTube</p></Reveal>
+            <Reveal><p className="eyebrow mb-6">03 — Channels · YouTube</p></Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display text-[clamp(2.4rem,6vw,5.4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
                 프롬프트 세 줄 뒤에 <br className="hidden sm:block" />
@@ -116,6 +118,8 @@ export default function Channel() {
             <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
+
+        <Radio onPlay={setPlaying} />
       </div>
 
       <AnimatePresence>
@@ -161,7 +165,73 @@ export default function Channel() {
   );
 }
 
-function VideoCard({ v, big, onPlay }: { v: Video; big?: boolean; onPlay: (v: Video) => void }) {
+function Radio({ onPlay }: { onPlay: (p: Playing) => void }) {
+  return (
+    <div className="relative mt-28 overflow-hidden rounded-[32px] border border-[#E9C98B]/15 bg-[radial-gradient(90%_120%_at_0%_0%,#2A2116_0%,#120F0C_45%,#0B0A09_100%)] p-6 sm:p-10 md:mt-36 md:p-14">
+      <div className="pointer-events-none absolute -right-32 -top-32 size-96 rounded-full bg-[#E9C98B]/10 blur-3xl" />
+
+      <div className="relative grid gap-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16">
+        <Reveal className="mx-auto lg:mx-0">
+          <div className="relative size-56 sm:size-64 md:size-72">
+            <div className="animate-orbit absolute inset-0 rounded-full bg-[repeating-radial-gradient(circle_at_center,#0A0908_0px,#0A0908_2px,#17140F_3px,#0A0908_4px)] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(233,201,139,0.12)] [animation-duration:9s] motion-reduce:animate-none">
+              <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(233,201,139,0.14)_40deg,transparent_80deg,transparent_180deg,rgba(233,201,139,0.08)_220deg,transparent_260deg)]" />
+              <Image src="/works/yt/radio.jpg" alt="JNote Radio 로고" width={120} height={120} className="absolute left-1/2 top-1/2 size-[38%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="min-w-0">
+          <Reveal>
+            <p className="eyebrow text-[#E9C98B]/70">{radio.handle} · Playlist</p>
+            <h3 className="font-display mt-3 text-[clamp(2rem,4.6vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.03em] text-[#F6EBD7]">
+              {radio.name}
+              <span className="mt-1 block text-[0.5em] font-semibold tracking-tight text-[#E9C98B]">{radio.tagline}</span>
+            </h3>
+            <p className="mt-5 max-w-[38rem] leading-[1.8] text-[#CDBFA6]">{radio.text}</p>
+            <ul className="mt-6 flex flex-wrap gap-1.5">
+              {radio.genres.map((g) => (
+                <li key={g} className="rounded-full border border-[#E9C98B]/20 px-3 py-1 text-xs text-[#E9C98B]">{g}</li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </div>
+
+      <ol className="relative mt-12 grid gap-4 md:grid-cols-3">
+        {radio.mixes.map((m, i) => (
+          <li key={m.id} className="min-w-0">
+            <Reveal delay={0.07 * i}>
+              <button type="button" onClick={() => onPlay({ id: m.id, title: `${radio.name} ${m.vol} — ${m.title}` })} className="group block w-full text-left">
+                <div className="relative aspect-video overflow-hidden rounded-2xl border border-[#E9C98B]/15">
+                  <Image src={`/works/yt/${m.id}.jpg`} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" />
+                  <div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/30" />
+                  <span className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 scale-90 place-items-center rounded-full bg-[#F6EBD7] text-[#120F0C] opacity-0 shadow-2xl transition duration-300 group-hover:scale-100 group-hover:opacity-100">
+                    <Play size={20} fill="currentColor" className="ml-1" />
+                  </span>
+                </div>
+                <div className="mt-4 flex items-baseline gap-3">
+                  <span className="font-mono text-xs text-[#E9C98B]">{m.vol}</span>
+                  <span className="font-mono text-xs text-[#8C7F69]">{m.views}회 · {m.when}</span>
+                </div>
+                <p className="mt-1 font-medium text-[#F6EBD7]">{m.title}</p>
+                <p className="mt-0.5 text-sm text-[#8C7F69]">{m.mood}</p>
+              </button>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+
+      <div className="relative mt-10 flex justify-center">
+        <a href={links.radio} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-[#E9C98B] px-6 py-3 text-sm font-semibold text-[#120F0C] transition-transform hover:scale-[1.04]">
+          JNote Radio 구독하기
+          <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function VideoCard({ v, big, onPlay }: { v: Video; big?: boolean; onPlay: (p: Playing) => void }) {
   return (
     <button type="button" onClick={() => onPlay(v)} className="group block w-full text-left">
       <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-ink-3">

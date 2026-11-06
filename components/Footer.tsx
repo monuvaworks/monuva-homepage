@@ -25,6 +25,7 @@ export default function Footer() {
           <p className="eyebrow mb-4">Elsewhere</p>
           <ul className="grid gap-2.5 text-sm text-fg-2">
             <li><a href={links.youtube} target="_blank" rel="noreferrer" className="hover:text-fg">YouTube — J Note</a></li>
+            <li><a href={links.radio} target="_blank" rel="noreferrer" className="hover:text-fg">YouTube — JNote Radio</a></li>
             <li><a href={links.roblox} target="_blank" rel="noreferrer" className="hover:text-fg">Roblox — 등불지기</a></li>
             <li><a href={links.github} target="_blank" rel="noreferrer" className="hover:text-fg">GitHub — monuvaworks</a></li>
           </ul>

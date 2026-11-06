@@ -1,5 +1,6 @@
 export const links = {
   youtube: "https://www.youtube.com/@JNote",
+  radio: "https://www.youtube.com/@JNoteRadio",
   github: "https://github.com/monuvaworks",
   roblox:
     "https://www.roblox.com/share?code=af2980aa815e0545a5a16924d66aac77&type=ExperienceDetails&stamp=1793964970409",
@@ -43,6 +44,21 @@ export const channelStats = [
   { value: "8.1천", label: "최고 조회수" },
   { value: "4", label: "제작 장르" },
 ];
+
+export type Mix = { id: string; vol: string; title: string; mood: string; views: string; when: string };
+
+export const radio = {
+  name: "JNote Radio",
+  handle: "@JNoteRadio",
+  tagline: "One Radio. Many Moods.",
+  text: "쉬고 싶을 때, 집중해서 작업할 때, 드라이브할 때. 장르에 선을 긋지 않고 그 순간의 분위기에 맞는 음악을 AI와 여러 창작 도구로 만들어 플레이리스트로 엮습니다.",
+  genres: ["Ballad", "Acoustic", "R&B", "Jazz", "City Pop", "Rock", "Electronic"],
+  mixes: [
+    { id: "xH3J9KywVtY", vol: "VOL.03", title: "그냥 틀어 두기 좋은 팝송", mood: "카페 · 공부 · 작업 · 2시간", views: "47", when: "8일 전" },
+    { id: "Mq5DNmlmdKY", vol: "VOL.02", title: "조금 더 머물고 싶은 오후", mood: "설렘부터 밤의 위로까지", views: "122", when: "3주 전" },
+    { id: "xp7hBV_zuDA", vol: "VOL.01", title: "그냥, 좋아서 듣는 노래", mood: "K-pop · R&B · Dance", views: "313", when: "4주 전" },
+  ] satisfies Mix[],
+};
 
 export const game = {
   title: "등불지기",
