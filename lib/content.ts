@@ -27,6 +27,7 @@ export type Video = {
 };
 
 export const videos: Video[] = [
+  { id: "VmJznmt0YVQ", title: "DEAD CITY RUN — 폐허가 된 서울에서 살아남아라", kind: "단편영화", views: "154", when: "1개월 전" },
   { id: "ctF2zpcr-1s", title: "벽 너머로 부탁해", kind: "단편영화", views: "641", when: "1개월 전" },
   { id: "GoA1WS00wpU", title: "똑같이 시켰는데 이렇게 다르다고? — Seedance 2.5 vs Kling 3.0 Omni", kind: "모델 실험", views: "8.1천", when: "2개월 전" },
   { id: "hDeZmAVozJo", title: "VORAGO — 액션 RPG 시네마틱 트레일러", kind: "트레일러·광고", views: "141", when: "1개월 전" },
@@ -36,7 +37,6 @@ export const videos: Video[] = [
   { id: "PBfkONrIF84", title: "BEFORE THE PROMPT — 30초 SF 콘셉트 예고편", kind: "트레일러·광고", views: "432", when: "1개월 전" },
   { id: "aJ7IzjpfYuc", title: "『잘 들어갔어?』", kind: "뮤직비디오", views: "312", when: "1개월 전" },
   { id: "DDcm8BwK1cw", title: "GPT-6한테 영화 한 편을 통째로 맡겼더니", kind: "단편영화", views: "294", when: "1개월 전" },
-  { id: "VmJznmt0YVQ", title: "DEAD CITY RUN — 폐허가 된 서울에서 살아남아라", kind: "트레일러·광고", views: "154", when: "1개월 전" },
   { id: "_TdEYAM9uIs", title: "지나간 봄 — 국악 감성 뮤직비디오", kind: "뮤직비디오", views: "1천", when: "1년 전" },
   { id: "K-qmAQ5rfEA", title: "NUVA — ComfyUI와 After Effects로 만든 콘셉트 광고", kind: "트레일러·광고", views: "214", when: "1개월 전" },
   { id: "20NOEdkTQNU", title: "UTRA FAST — AI 애니메이션 단편", kind: "단편영화", views: "66", when: "2개월 전" },

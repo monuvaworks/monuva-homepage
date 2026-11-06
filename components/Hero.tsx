@@ -7,9 +7,9 @@ import { ArrowDownRight } from "lucide-react";
 import StarField from "./StarField";
 
 const portals = [
-  { verb: "Play", label: "등불지기 · Roblox", href: "#game", img: "/works/game/01_night_camp.jpg", tint: "#FFB347" },
-  { verb: "Watch", label: "J Note · YouTube", href: "#channel", img: "/works/yt/wuIfD7MXkBw.jpg", tint: "#FF5CA8" },
-  { verb: "Use", label: "Blockshot · GitHub", href: "#labs", img: "/works/apps/blockshot.jpg", tint: "#00D4FF" },
+  { verb: "게임 소개", label: "등불지기 · Roblox", href: "#game", img: "/works/game/01_night_camp.jpg", tint: "#FFB347" },
+  { verb: "영상 둘러보기", label: "J Note · YouTube", href: "#channel", img: "/works/yt/VmJznmt0YVQ.jpg", tint: "#FF5CA8" },
+  { verb: "도구 살펴보기", label: "Blockshot · GitHub", href: "#labs", img: "/works/apps/blockshot.jpg", tint: "#00D4FF" },
 ];
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -105,9 +105,9 @@ export default function Hero() {
                     style={{ background: p.tint, boxShadow: `0 0 24px 2px ${p.tint}` }}
                   />
                   <span className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
-                    <span className="font-display flex items-center justify-between text-lg font-bold sm:text-2xl">
+                    <span className="font-display flex items-end justify-between gap-1 text-[15px] font-bold leading-[1.25] tracking-tight [word-break:keep-all] sm:text-xl">
                       {p.verb}
-                      <ArrowDownRight size={18} className="text-fg-2 transition group-hover:text-fg" />
+                      <ArrowDownRight size={18} className="shrink-0 text-fg-2 transition group-hover:text-fg" />
                     </span>
                     <span className="mt-1 block truncate text-[11px] text-fg-2 sm:text-xs">{p.label}</span>
                   </span>
