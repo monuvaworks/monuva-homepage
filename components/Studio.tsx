@@ -1,11 +1,12 @@
 import { Clapperboard, Gamepad2, Music2, Boxes, Terminal, Cpu } from "lucide-react";
 import Reveal from "./Reveal";
+import { Wordmark } from "./Logo";
 
 const houses = [
   {
-    name: "MONUVA Studio",
-    tag: "Story · Picture · Sound",
-    accent: "from-violet via-pink to-amber",
+    division: "Studio" as const,
+    tag: "게임 · 영상 · 음악 · AI 콘텐츠",
+    accent: "from-violet to-pink",
     glow: "bg-pink/20",
     text: "이야기를 쓰고, 화면과 소리로 완성합니다. AI 단편영화와 뮤직비디오, 하루의 분위기를 바꾸는 플레이리스트, 그리고 친구와 함께 들어가 노는 게임 세계까지.",
     items: [
@@ -15,9 +16,9 @@ const houses = [
     ],
   },
   {
-    name: "MONUVA Labs",
-    tag: "Tools · Software · Agents",
-    accent: "from-blue via-cyan to-violet",
+    division: "Labs" as const,
+    tag: "AI · 소프트웨어 · 도구 · 서비스",
+    accent: "from-blue to-cyan",
     glow: "bg-cyan/20",
     text: "Studio가 매일 부딪히는 문제를 도구로 풉니다. 프리비즈, 에이전트 자동화, macOS 앱. 우리가 먼저 쓰고, 쓸 만해지면 공개합니다.",
     items: [
@@ -49,13 +50,15 @@ export default function Studio() {
 
       <div className="mt-16 grid gap-4 md:mt-24 md:grid-cols-2 md:gap-5">
         {houses.map((h, i) => (
-          <Reveal key={h.name} delay={0.08 * i}>
+          <Reveal key={h.division} delay={0.08 * i}>
             <article className="group relative h-full overflow-hidden rounded-[28px] border border-line bg-ink-2 p-8 md:p-12">
               <div className={`absolute -right-24 -top-24 size-72 rounded-full ${h.glow} blur-3xl transition-transform duration-1000 group-hover:scale-125`} />
-              <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${h.accent} opacity-70`} />
-              <p className="eyebrow relative">{h.tag}</p>
-              <h3 className="font-display relative mt-4 text-3xl font-bold tracking-tight md:text-[2.6rem]">{h.name}</h3>
-              <p className="relative mt-5 max-w-[30rem] leading-[1.8] text-fg-2">{h.text}</p>
+              <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${h.accent}`} />
+              <h3 className="relative">
+                <Wordmark height={22} division={h.division} />
+              </h3>
+              <p className="relative mt-6 text-[15px] font-medium text-fg">{h.tag}</p>
+              <p className="relative mt-4 max-w-[30rem] leading-[1.8] text-fg-2">{h.text}</p>
               <ul className="relative mt-10 flex flex-wrap gap-2">
                 {h.items.map(({ icon: Icon, label }) => (
                   <li key={label} className="flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-sm text-fg">

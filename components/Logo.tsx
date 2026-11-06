@@ -1,37 +1,75 @@
-import { useId } from "react";
+import Image from "next/image";
 
-export function LogoMark({ className = "size-7" }: { className?: string }) {
-  const id = useId();
+const RATIO = 1800 / 204;
+const SYMBOL_RATIO = 900 / 542;
+
+export function BrandSymbol({ height, className = "", priority }: { height: number; className?: string; priority?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7A5CFF" />
-          <stop offset="0.5" stopColor="#00D4FF" />
-          <stop offset="1" stopColor="#FF5CA8" />
-        </linearGradient>
-      </defs>
-      <circle cx="16" cy="16" r="8.5" fill={`url(#${id})`} />
-      <ellipse
-        cx="16"
-        cy="16"
-        rx="14.5"
-        ry="5.2"
-        fill="none"
-        stroke={`url(#${id})`}
-        strokeWidth="1.4"
-        transform="rotate(-24 16 16)"
-      />
-      <circle cx="28.4" cy="10.6" r="1.7" fill="#FFB347" />
-    </svg>
+    <Image
+      src="/brand/symbol-color.png"
+      alt=""
+      width={Math.round(height * SYMBOL_RATIO)}
+      height={height}
+      priority={priority}
+      className={`block shrink-0 ${className}`}
+      style={{ height, width: "auto" }}
+    />
   );
 }
 
-export function Wordmark({ className = "" }: { className?: string }) {
+export function Logo({ height = 34, priority }: { height?: number; priority?: boolean }) {
+  const text = Math.round(height * 0.3);
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <LogoMark />
-      <span className="font-display text-[17px] font-extrabold tracking-[0.14em]">MONUVA</span>
+    <span className="inline-flex items-center" style={{ gap: height * 0.3 }} aria-label="MONUVA" role="img">
+      <BrandSymbol height={height} priority={priority} />
+      <Image
+        src="/brand/wordmark-white.png"
+        alt=""
+        width={Math.round(text * RATIO)}
+        height={text}
+        priority={priority}
+        className="block shrink-0"
+        style={{ height: text, width: "auto" }}
+      />
+    </span>
+  );
+}
+
+const divisionColor = {
+  Studio: "#FF5CA8",
+  Labs: "#00D4FF",
+} as const;
+
+export function Wordmark({
+  height = 15,
+  division,
+  className = "",
+  priority,
+}: {
+  height?: number;
+  division?: keyof typeof divisionColor;
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <span className={`inline-flex items-baseline ${className}`} style={{ gap: height * 0.55 }}>
+      <Image
+        src="/brand/wordmark-white.png"
+        alt="MONUVA"
+        width={Math.round(height * RATIO)}
+        height={height}
+        priority={priority}
+        className="block shrink-0 self-center"
+        style={{ height, width: "auto" }}
+      />
+      {division && (
+        <span
+          className="font-display font-normal leading-none tracking-[-0.01em]"
+          style={{ color: divisionColor[division], fontSize: height * 1.42, transform: `translateY(${height * 0.07}px)` }}
+        >
+          {division}
+        </span>
+      )}
     </span>
   );
 }

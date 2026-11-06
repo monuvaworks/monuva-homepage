@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 import StarField from "./StarField";
+import { BrandSymbol } from "./Logo";
 import { links } from "@/lib/content";
 
 const doors = [
@@ -23,9 +24,16 @@ export default function Contact() {
       </div>
 
       <div className="gutter relative mx-auto max-w-[1400px] text-center">
+        <Reveal>
+          <div className="relative mx-auto mb-12 w-fit">
+            <div className="absolute inset-0 -z-10 scale-150 rounded-full bg-[radial-gradient(closest-side,rgba(122,92,255,0.35),transparent)] blur-2xl" />
+            <BrandSymbol height={96} className="drop-shadow-[0_10px_40px_rgba(255,92,168,0.35)] md:hidden" />
+            <BrandSymbol height={132} className="hidden drop-shadow-[0_10px_40px_rgba(255,92,168,0.35)] md:block" />
+          </div>
+        </Reveal>
         <Reveal><p className="eyebrow mb-8">06 — Let’s build</p></Reveal>
         <Reveal delay={0.05}>
-          <h2 className="font-display mx-auto max-w-[14ch] text-[clamp(2.8rem,8.4vw,8rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">
+          <h2 className="font-display mx-auto max-w-[14ch] text-[clamp(2.8rem,8.4vw,8rem)] font-bold leading-[0.95] tracking-[-0.05em]">
             다음 세계는 <span className="text-spectrum">같이</span> 만들어요.
           </h2>
         </Reveal>

@@ -23,7 +23,7 @@ export default function Game() {
           <div>
             <Reveal><p className="eyebrow mb-6">02 — Game · Roblox</p></Reveal>
             <Reveal delay={0.05}>
-              <h2 className="font-display text-[clamp(3rem,9vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.05em]">
+              <h2 className="font-display text-[clamp(3rem,9vw,8rem)] font-bold leading-[0.9] tracking-[-0.05em]">
                 {game.title}
                 <span className="mt-3 block text-[0.32em] font-semibold tracking-[-0.01em] text-amber">{game.titleEn}</span>
               </h2>

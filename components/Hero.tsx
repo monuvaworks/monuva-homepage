@@ -38,16 +38,16 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease }}
-          className="eyebrow mb-8 flex items-center gap-3"
+          className="font-display mb-8 flex items-center gap-3 text-[15px] font-medium text-fg-2 md:text-base"
         >
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan opacity-60" />
             <span className="relative inline-flex size-2 rounded-full bg-cyan" />
           </span>
-          Creative Technology Studio
+          Imagine Better. Create Better.
         </motion.p>
 
-        <h1 className="font-display text-[clamp(3rem,10.5vw,10rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
+        <h1 className="font-display text-[clamp(3rem,10.5vw,10rem)] font-bold leading-[0.95] tracking-[-0.045em]">
           {["상상을", "작동하는 세계로."].map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.08em]">
               <motion.span

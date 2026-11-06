@@ -16,12 +16,13 @@ const noto = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
-  title: "MONUVA — 상상력과 기술로 더 나은 세상을",
+  metadataBase: new URL("https://monuvaworks.com"),
+  title: "MONUVA — Imagine Better. Create Better.",
   description:
-    "MONUVA는 AI 단편영화와 뮤직비디오, Roblox 게임, 그리고 그것을 만드는 도구까지 직접 만드는 크리에이티브 테크 스튜디오입니다.",
+    "상상력과 기술로 더 나은 세상을 만든다. MONUVA는 AI 단편영화와 뮤직비디오, Roblox 게임, 그리고 그것을 만드는 도구까지 직접 만드는 크리에이티브 테크 스튜디오입니다.",
   openGraph: {
     title: "MONUVA",
-    description: "Play it. Watch it. Use it. — 상상력과 기술로 더 나은 세상을.",
+    description: "Imagine Better. Create Better.",
     images: ["/works/game/01_night_camp.jpg"],
   },
 };

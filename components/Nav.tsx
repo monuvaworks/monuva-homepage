@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Wordmark } from "./Logo";
+import { Logo } from "./Logo";
 import { links, nav } from "@/lib/content";
 
 export default function Nav() {
@@ -32,7 +32,7 @@ export default function Nav() {
     >
       <nav className="gutter mx-auto flex h-16 max-w-[1400px] items-center justify-between">
         <a href="#top" aria-label="MONUVA 홈" onClick={() => setOpen(false)}>
-          <Wordmark />
+          <Logo height={38} priority />
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
