@@ -37,8 +37,8 @@ export default function Channel() {
             <Reveal><p className="eyebrow mb-6">03 — Channels · YouTube</p></Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display text-[clamp(2.4rem,6vw,5.4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
-                프롬프트 세 줄 뒤에 <br className="hidden sm:block" />
-                <span className="text-spectrum">한 편의 영화.</span>
+                카메라 없이 <br className="hidden sm:block" />
+                <span className="text-spectrum">찍은 영상들.</span>
               </h2>
             </Reveal>
           </div>
