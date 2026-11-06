@@ -38,8 +38,8 @@ export default function Labs() {
         <div className="mt-16 grid gap-4 md:mt-20 lg:grid-cols-12">
           <Reveal className="min-w-0 lg:col-span-7">
             <article className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-ink-2">
-              <div className="relative aspect-[16/8] overflow-hidden border-b border-line">
-                <Image src={blockshot.image!} alt="Blockshot 랜딩 화면" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-left-top transition duration-1000 group-hover:scale-[1.03]" />
+              <div className="relative aspect-[1600/1217] overflow-hidden border-b border-line bg-[#0B0C10]">
+                <Image src={blockshot.image!} alt="Blockshot 편집 화면 — 거실 세트에 인물 두 명과 카메라 여섯 대를 배치하고 11개 샷을 타임라인에 나눈 장면" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-top transition duration-1000 group-hover:scale-[1.03]" />
               </div>
               <div className="flex flex-1 flex-col p-8 md:p-10">
                 <Meta status={blockshot.status} stack={blockshot.stack} />
