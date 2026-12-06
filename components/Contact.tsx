@@ -40,7 +40,7 @@ export default function Contact() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mx-auto mt-8 max-w-[34rem] text-lg leading-[1.8] text-fg-2">
-            영상·게임·도구 협업과 외주를 환영합니다. 만들고 싶은 것을 알려 주시면 직접 읽고 답장드립니다.
+            영상·게임·도구 협업을 환영합니다. 함께 만들고 싶은 것을 알려 주시면 직접 읽고 답장드립니다.
           </p>
         </Reveal>
 

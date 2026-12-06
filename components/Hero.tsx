@@ -48,7 +48,7 @@ export default function Hero() {
         </motion.p>
 
         <h1 className="font-display text-[clamp(3rem,10.5vw,10rem)] font-bold leading-[0.95] tracking-[-0.045em]">
-          {["상상을", "작동하는 세계로."].map((line, i) => (
+          {["상상을", "눈앞의 세계로."].map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.08em]">
               <motion.span
                 className={`block ${i === 1 ? "text-spectrum" : ""}`}
