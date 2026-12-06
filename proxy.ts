@@ -20,6 +20,10 @@ function fromHeader(header: string | null): Locale | undefined {
 // Every page lives under /<lang>. Only "/" has no language, so send it to the visitor's:
 // the one they picked in the switcher, else their browser's, else English.
 export function proxy(request: NextRequest) {
+  // Probes for files this site never serves (/sw.js from a stale service worker, /favicon.ico, /wp-login.php
+  // from bots). Answer here so they don't reach app/[lang] as if "sw.js" were a language.
+  if (request.nextUrl.pathname !== "/") return new NextResponse(null, { status: 404 });
+
   const saved = request.cookies.get(localeCookie)?.value;
   const locale =
     (saved && hasLocale(saved) ? saved : undefined) ??
@@ -30,4 +34,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: "/" };
+export const config = { matcher: ["/", "/:file([^/]+\\.(?:js|map|php|ico))"] };

@@ -1,15 +1,19 @@
 import Image from "next/image";
 
-const RATIO = 1800 / 204;
-const SYMBOL_RATIO = 900 / 542;
+// width/height are the files' real pixel sizes; the display size comes from `style`
+// and `sizes` keeps the downloaded file small.
+// Passing a scaled, rounded pair instead makes one side match the rendered size by chance,
+// and next/image then warns that only one dimension was changed.
+const WORDMARK = { width: 1800, height: 204 };
+const SYMBOL = { width: 900, height: 542 };
 
 export function BrandSymbol({ height, className = "", priority }: { height: number; className?: string; priority?: boolean }) {
   return (
     <Image
       src="/brand/symbol-color.png"
       alt=""
-      width={Math.round(height * SYMBOL_RATIO)}
-      height={height}
+      {...SYMBOL}
+      sizes={`${Math.ceil((height * SYMBOL.width) / SYMBOL.height)}px`}
       priority={priority}
       className={`block shrink-0 ${className}`}
       style={{ height, width: "auto" }}
@@ -25,8 +29,8 @@ export function Logo({ height = 34, priority }: { height?: number; priority?: bo
       <Image
         src="/brand/wordmark-white.png"
         alt=""
-        width={Math.round(text * RATIO)}
-        height={text}
+        {...WORDMARK}
+        sizes={`${Math.ceil((text * WORDMARK.width) / WORDMARK.height)}px`}
         priority={priority}
         className="block shrink-0"
         style={{ height: text, width: "auto" }}
@@ -56,8 +60,8 @@ export function Wordmark({
       <Image
         src="/brand/wordmark-white.png"
         alt="MONUVA"
-        width={Math.round(height * RATIO)}
-        height={height}
+        {...WORDMARK}
+        sizes={`${Math.ceil((height * WORDMARK.width) / WORDMARK.height)}px`}
         priority={priority}
         className="block shrink-0 self-center"
         style={{ height, width: "auto" }}
