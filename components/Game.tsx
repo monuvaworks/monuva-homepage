@@ -5,11 +5,12 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { Play, Users, Timer, Moon, Smile } from "lucide-react";
 import Reveal from "./Reveal";
-import { game, links } from "@/lib/content";
+import { gameData, links } from "@/lib/content";
+import type { Dict } from "@/lib/i18n";
 
 const factIcons = [Users, Timer, Moon, Smile];
 
-export default function Game() {
+export default function Game({ t }: { t: Dict["game"] }) {
   const frame = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
@@ -24,20 +25,20 @@ export default function Game() {
             <Reveal><p className="eyebrow mb-6">02 — Game · Roblox</p></Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display text-[clamp(3rem,9vw,8rem)] font-bold leading-[0.9] tracking-[-0.05em]">
-                {game.title}
-                <span className="mt-3 block text-[0.32em] font-semibold tracking-[-0.01em] text-amber">{game.titleEn}</span>
+                {t.title}
+                <span className="mt-3 block text-[0.32em] font-semibold tracking-[-0.01em] text-amber">{t.sub}</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.1} className="md:max-w-[26rem]">
-            <p className="leading-[1.8] text-fg-2">{game.logline}</p>
+            <p className="leading-[1.8] text-fg-2">{t.logline}</p>
             <a
               href={links.roblox}
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-amber px-6 py-3.5 font-semibold text-ink shadow-[0_0_40px_-6px_rgba(255,179,71,0.7)] transition-transform hover:scale-[1.04]"
             >
-              <Play size={16} fill="currentColor" /> Roblox에서 플레이
+              <Play size={16} fill="currentColor" /> {t.play}
             </a>
           </Reveal>
         </div>
@@ -45,20 +46,20 @@ export default function Game() {
         <div ref={frame} className="relative mt-14 md:mt-20">
           <motion.div style={{ clipPath: clip }} className="relative aspect-[4/3] overflow-hidden bg-ink-3 sm:aspect-[16/9]">
             <motion.div style={{ scale }} className="absolute inset-0">
-              <Image src="/works/game/01_night_camp.jpg" alt="등불 주위에 모인 플레이어들과 빛 정령, 바깥의 어둠 생물" fill sizes="(min-width: 1400px) 1320px, 100vw" className="object-cover" />
+              <Image src="/works/game/01_night_camp.jpg" alt={t.heroAlt} fill sizes="(min-width: 1400px) 1320px, 100vw" className="object-cover" />
             </motion.div>
             <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 md:p-12">
               <p className="eyebrow text-amber/80">The one rule</p>
               <p className="font-display mt-3 max-w-[16ch] text-[clamp(1.5rem,4vw,3.4rem)] font-bold leading-[1.1] tracking-tight">
-                “{game.rule}”
+                “{t.rule}”
               </p>
             </div>
           </motion.div>
         </div>
 
         <ul className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
-          {game.facts.map((f, i) => {
+          {t.facts.map((f, i) => {
             const Icon = factIcons[i];
             return (
               <li key={f.k} className="bg-ink-2 p-6 md:p-8">
@@ -72,22 +73,22 @@ export default function Game() {
 
         <div className="mt-24 grid gap-14 md:mt-32 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
           <div>
-            <Reveal><h3 className="font-display text-3xl font-bold tracking-tight md:text-4xl">한 판의 리듬</h3></Reveal>
+            <Reveal><h3 className="font-display text-3xl font-bold tracking-tight md:text-4xl">{t.rhythmTitle}</h3></Reveal>
             <Reveal delay={0.05}>
               <p className="mt-4 leading-[1.8] text-fg-2">
-                낮에 모은 빛을 어디에 쓸지가 그 판의 전략입니다. 밤이 끝날 때 남은 연료 비율 하나로 난이도를 맞췄습니다.
+                {t.rhythmBody}
               </p>
             </Reveal>
             <ol className="relative mt-10 border-l border-line">
-              {game.loop.map((s, i) => (
-                <li key={s.phase} className="pb-9 last:pb-0">
+              {gameData.loop.map((s, i) => (
+                <li key={i} className="pb-9 last:pb-0">
                   <Reveal delay={0.06 * i} className="relative pl-8">
-                    <span className={`absolute -left-[5px] top-1.5 size-[9px] rounded-full ${s.phase === "밤" ? "bg-violet shadow-[0_0_14px_3px_rgba(122,92,255,0.7)]" : "bg-amber shadow-[0_0_14px_3px_rgba(255,179,71,0.6)]"}`} />
+                    <span className={`absolute -left-[5px] top-1.5 size-[9px] rounded-full ${s.night ? "bg-violet shadow-[0_0_14px_3px_rgba(122,92,255,0.7)]" : "bg-amber shadow-[0_0_14px_3px_rgba(255,179,71,0.6)]"}`} />
                     <div className="flex items-baseline gap-3">
-                      <span className="font-display text-xl font-bold">{s.phase}</span>
-                      {s.time !== "—" && <span className="font-mono text-xs text-fg-3">{s.time}</span>}
+                      <span className="font-display text-xl font-bold">{t.loop[i].phase}</span>
+                      {s.time && <span className="font-mono text-xs text-fg-3">{s.time}</span>}
                     </div>
-                    <p className="mt-1.5 text-[15px] leading-[1.75] text-fg-2">{s.text}</p>
+                    <p className="mt-1.5 text-[15px] leading-[1.75] text-fg-2">{t.loop[i].text}</p>
                   </Reveal>
                 </li>
               ))}
@@ -97,14 +98,14 @@ export default function Game() {
           <div className="grid gap-4">
             <Reveal>
               <figure className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-line">
-                <Image src="/works/game/02_spirits_lineup.jpg" alt="수집할 수 있는 빛 정령들" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-1000 hover:scale-105" />
-                <figcaption className="absolute bottom-4 left-4 rounded-full bg-ink/70 px-3 py-1.5 text-xs backdrop-blur">빛 정령 · 수집과 합성</figcaption>
+                <Image src="/works/game/02_spirits_lineup.jpg" alt={t.spiritsAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-1000 hover:scale-105" />
+                <figcaption className="absolute bottom-4 left-4 rounded-full bg-ink/70 px-3 py-1.5 text-xs backdrop-blur">{t.spiritsCaption}</figcaption>
               </figure>
             </Reveal>
             <Reveal delay={0.06}>
               <figure className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-line">
-                <Image src="/works/game/03_lantern_stages.jpg" alt="등불 강화 5단계" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-1000 hover:scale-105" />
-                <figcaption className="absolute bottom-4 left-4 rounded-full bg-ink/70 px-3 py-1.5 text-xs backdrop-blur">등불 강화 · 5단계</figcaption>
+                <Image src="/works/game/03_lantern_stages.jpg" alt={t.lanternAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-1000 hover:scale-105" />
+                <figcaption className="absolute bottom-4 left-4 rounded-full bg-ink/70 px-3 py-1.5 text-xs backdrop-blur">{t.lanternCaption}</figcaption>
               </figure>
             </Reveal>
           </div>
@@ -112,10 +113,10 @@ export default function Game() {
 
         <div className="mt-24 md:mt-32">
           <Reveal>
-            <p className="eyebrow text-center">빛 바깥에서 기다리는 것들</p>
+            <p className="eyebrow text-center">{t.creatures}</p>
           </Reveal>
           <ul className="mt-8 flex flex-wrap items-end justify-center gap-x-2 gap-y-6 md:gap-x-8">
-            {game.creatures.map((c, i) => (
+            {gameData.creatures.map((c, i) => (
               <motion.li
                 key={c}
                 initial={reduce ? false : { opacity: 0, y: 40 }}

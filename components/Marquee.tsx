@@ -11,10 +11,10 @@ const items = [
   "Agent Tooling",
 ];
 
-export default function Marquee() {
+export default function Marquee({ label }: { label: string }) {
   const row = [...items, ...items];
   return (
-    <div className="relative border-y border-line bg-ink-2 py-5" aria-label="MONUVA가 만드는 것들">
+    <div className="relative border-y border-line bg-ink-2 py-5" aria-label={label}>
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-ink-2 to-transparent" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-ink-2 to-transparent" />
       <div className="flex overflow-hidden">

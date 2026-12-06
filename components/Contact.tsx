@@ -4,15 +4,16 @@ import StarField from "./StarField";
 import { BrandSymbol } from "./Logo";
 import Inquiry from "./Inquiry";
 import { links } from "@/lib/content";
+import type { Dict } from "@/lib/i18n";
 
-const doors = [
-  { name: "YouTube", handle: "@JNote", text: "새 영화와 실험이 가장 먼저 올라옵니다.", href: links.youtube, color: "#FF5CA8" },
-  { name: "Radio", handle: "@JNoteRadio", text: "작업할 때, 쉴 때 틀어 두는 플레이리스트.", href: links.radio, color: "#E9C98B" },
-  { name: "Roblox", handle: "등불지기", text: "친구들과 다섯 번의 밤을 버텨 보세요.", href: links.roblox, color: "#FFB347" },
-  { name: "GitHub", handle: "monuvaworks", text: "코드를 보고, 이슈를 열고, 같이 고쳐요.", href: links.github, color: "#00D4FF" },
-];
+export default function Contact({ t, inquiry }: { t: Dict["contact"]; inquiry: Dict["inquiry"] }) {
+  const doors = [
+    { name: "YouTube", handle: "@JNote", text: t.doors.youtube, href: links.youtube, color: "#FF5CA8" },
+    { name: "Radio", handle: "@JNoteRadio", text: t.doors.radio, href: links.radio, color: "#E9C98B" },
+    { name: "Roblox", handle: t.robloxHandle, text: t.doors.roblox, href: links.roblox, color: "#FFB347" },
+    { name: "GitHub", handle: "monuvaworks", text: t.doors.github, href: links.github, color: "#00D4FF" },
+  ];
 
-export default function Contact() {
   return (
     <section id="contact" className="grain relative isolate overflow-clip py-32 md:py-48">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_100%,#1B1440_0%,#07090F_70%)]" />
@@ -35,21 +36,21 @@ export default function Contact() {
         <Reveal><p className="eyebrow mb-8">06 — Let’s build</p></Reveal>
         <Reveal delay={0.05}>
           <h2 className="font-display mx-auto max-w-[14ch] text-[clamp(2.8rem,8.4vw,8rem)] font-bold leading-[0.95] tracking-[-0.05em]">
-            다음 세계는 <span className="text-spectrum">같이</span> 만들어요.
+            {t.title.a}<span className="whitespace-nowrap text-spectrum">{t.title.hi}</span>{t.title.b}
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mx-auto mt-8 max-w-[34rem] text-lg leading-[1.8] text-fg-2">
-            영상·게임·도구 협업을 환영합니다. 함께 만들고 싶은 것을 알려 주시면 직접 읽고 답장드립니다.
+            {t.body}
           </p>
         </Reveal>
 
         <Reveal delay={0.12}>
-          <Inquiry />
+          <Inquiry t={inquiry} />
         </Reveal>
 
         <Reveal>
-          <p className="eyebrow mb-6 mt-24">또는 채널에서 먼저 만나 보기</p>
+          <p className="eyebrow mb-6 mt-24">{t.or}</p>
         </Reveal>
         <div className="mx-auto grid max-w-6xl gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
           {doors.map((d, i) => (

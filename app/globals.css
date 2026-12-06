@@ -59,8 +59,18 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  word-break: keep-all;
   overflow-x: clip;
+}
+
+/* Korean breaks lines between words. Japanese and Chinese have no spaces, so they must be
+   allowed to break between characters, or a long sentence overflows its box. */
+:lang(ko) {
+  word-break: keep-all;
+}
+
+:lang(ja),
+:lang(zh) {
+  line-break: strict;
 }
 
 ::selection {

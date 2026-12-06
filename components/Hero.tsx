@@ -5,16 +5,17 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import StarField from "./StarField";
+import type { Dict } from "@/lib/i18n";
 
 const portals = [
-  { verb: "게임 소개", label: "등불지기 · Roblox", href: "#game", img: "/works/game/01_night_camp.jpg", tint: "#FFB347" },
-  { verb: "영상 둘러보기", label: "J Note · YouTube", href: "#channel", img: "/works/yt/VmJznmt0YVQ.jpg", tint: "#FF5CA8" },
-  { verb: "도구 살펴보기", label: "Blockshot · GitHub", href: "#labs", img: "/works/apps/blockshot.jpg", tint: "#00D4FF" },
+  { href: "#game", img: "/works/game/01_night_camp.jpg", tint: "#FFB347" },
+  { href: "#channel", img: "/works/yt/VmJznmt0YVQ.jpg", tint: "#FF5CA8" },
+  { href: "#labs", img: "/works/apps/blockshot.jpg", tint: "#00D4FF" },
 ];
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-export default function Hero() {
+export default function Hero({ t }: { t: Dict["hero"] }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -48,7 +49,7 @@ export default function Hero() {
         </motion.p>
 
         <h1 className="font-display text-[clamp(3rem,10.5vw,10rem)] font-bold leading-[0.95] tracking-[-0.045em]">
-          {["상상을", "눈앞의 세계로."].map((line, i) => (
+          {t.lines.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.08em]">
               <motion.span
                 className={`block ${i === 1 ? "text-spectrum" : ""}`}
@@ -69,8 +70,7 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.75, ease }}
             className="max-w-[34rem] text-[17px] leading-[1.75] text-fg-2 md:text-lg"
           >
-            MONUVA는 AI로 단편영화와 뮤직비디오를 만들고, Roblox에 게임 세계를 열고,
-            그 과정에 필요한 도구를 직접 만들어 공개합니다.
+            {t.intro}
             <span className="mt-3 block font-display font-semibold text-fg">
               We make things you can play, watch, and use.
             </span>
@@ -82,9 +82,9 @@ export default function Hero() {
             variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.9 } } }}
             className="grid grid-cols-3 gap-2.5 sm:gap-3"
           >
-            {portals.map((p) => (
+            {portals.map((p, i) => (
               <motion.li
-                key={p.verb}
+                key={p.href}
                 variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } } }}
               >
                 <a
@@ -106,10 +106,10 @@ export default function Hero() {
                   />
                   <span className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
                     <span className="font-display flex items-end justify-between gap-1 text-[15px] font-bold leading-[1.25] tracking-tight [word-break:keep-all] sm:text-xl">
-                      {p.verb}
+                      {t.portals[i].verb}
                       <ArrowDownRight size={18} className="shrink-0 text-fg-2 transition group-hover:text-fg" />
                     </span>
-                    <span className="mt-1 block truncate text-[11px] text-fg-2 sm:text-xs">{p.label}</span>
+                    <span className="mt-1 block truncate text-[11px] text-fg-2 sm:text-xs">{t.portals[i].label}</span>
                   </span>
                 </a>
               </motion.li>

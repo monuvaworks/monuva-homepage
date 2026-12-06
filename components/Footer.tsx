@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { Logo } from "./Logo";
 import { links, nav } from "@/lib/content";
+import type { Dict } from "@/lib/i18n";
 
-export default function Footer() {
+export default function Footer({ t }: { t: Dict["footer"] }) {
   return (
     <footer className="border-t border-line" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
       <div className="gutter mx-auto grid max-w-[1400px] gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -13,7 +14,7 @@ export default function Footer() {
             <br />
             Create Better.
           </p>
-          <p className="mt-3 max-w-xs text-sm leading-[1.8] text-fg-3">상상력과 기술로 더 나은 세상을 만든다.</p>
+          <p className="mt-3 max-w-xs text-sm leading-[1.8] text-fg-3">{t.motto}</p>
         </div>
         <div>
           <p className="eyebrow mb-4">Explore</p>
@@ -28,7 +29,7 @@ export default function Footer() {
           <ul className="grid gap-2.5 text-sm text-fg-2">
             <li><a href={links.youtube} target="_blank" rel="noreferrer" className="hover:text-fg">YouTube — J Note</a></li>
             <li><a href={links.radio} target="_blank" rel="noreferrer" className="hover:text-fg">YouTube — JNote Radio</a></li>
-            <li><a href={links.roblox} target="_blank" rel="noreferrer" className="hover:text-fg">Roblox — 등불지기</a></li>
+            <li><a href={links.roblox} target="_blank" rel="noreferrer" className="hover:text-fg">{t.roblox}</a></li>
             <li><a href={links.github} target="_blank" rel="noreferrer" className="hover:text-fg">GitHub — monuvaworks</a></li>
           </ul>
         </div>
