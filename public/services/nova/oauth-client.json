@@ -1,0 +1,9 @@
+{
+  "client_id": "https://monuvaworks.com/services/nova/oauth-client.json",
+  "client_name": "Nova",
+  "client_uri": "https://monuvaworks.com",
+  "redirect_uris": ["http://127.0.0.1:47821/callback"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}
