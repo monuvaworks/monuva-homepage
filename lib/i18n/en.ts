@@ -238,6 +238,73 @@ const en: Dict = {
     ],
     back: "Home",
     languages: "Read in another language",
+    related: "Related",
+    site: "Privacy policy for this website",
+  },
+  novaPrivacy: {
+    title: "Nova Privacy Policy",
+    updated: "Effective December 18, 2026",
+    intro:
+      "Nova is a personal AI assistant you install on your own Mac. Your conversations and data are stored on your devices, and MONUVA neither receives nor keeps them. This page explains what information Nova handles and where it goes.",
+    sections: [
+      {
+        h: "What MONUVA receives",
+        p: [
+          "Nothing. Nova does not send your conversations, data or usage records to any server run by MONUVA. It contains no usage analytics, no automatic crash reporting and no advertising tools.",
+        ],
+      },
+      {
+        h: "What is stored on your device",
+        p: [
+          "Conversations and messages, notes and memory, call records and recordings, the last location you shared (no movement history is kept), and sign-in details for the services you connect are stored in Nova's data folder and the Keychain on your Mac.",
+          "The data folder can be encrypted and locked, with the key kept in that Mac's Keychain.",
+        ],
+      },
+      {
+        h: "What goes to the AI you choose",
+        p: [
+          "To produce answers, Nova sends your conversation and the material it reads while working (mail, calendar, contacts, messages, location and so on) to the AI provider you pick in settings. From there, that provider's terms and privacy policy apply.",
+          "A feature that masks names, phone numbers, email addresses and account numbers before sending is on by default and can be turned off in settings. Secrets such as passwords and sign-in tokens are not sent to the AI.",
+        ],
+      },
+      {
+        h: "Other services, only for features you turn on",
+        p: [
+          "The features below work only after you set them up. Once on, the information each one needs goes to that service.",
+          "Phone calls: call audio goes to the call-connection service and to speech recognition and speech synthesis services. Telegram: the messages you exchange pass through Telegram's servers. Directions, transit, weather and place search: your query and location go to the relevant map, transit or weather service. Smart home: device status and commands go to the device maker's service. Connectors: the services you connect receive what the assistant needs to do the job you asked for.",
+          "iPhone notifications are sent from your Mac straight to Apple's notification servers. Their content is encrypted with a key that only your Mac and iPhone hold, so Apple cannot read it.",
+        ],
+      },
+      {
+        h: "Google account data",
+        p: [
+          "If you connect a Google account, Nova accesses only what you authorize. Gmail: reads and sends mail and moves it to the trash (it never deletes permanently). YouTube: uploads and edits videos, manages comments and reads channel statistics. Google Nest: reads the status of your home devices and controls them.",
+          "This data is used only to do the tasks you ask for. Google sign-in tokens are stored only on your Mac and are not sent to the AI. Content needed for a task, such as the text of an email, may be passed to the AI you chose as described above, and to Telegram or another connected service if you ask Nova to send it there.",
+          "MONUVA does not receive Google account data, and does not use it for advertising, sell it, or use it to train AI models.",
+        ],
+      },
+      {
+        h: "The iPhone app",
+        p: [
+          "Nova on iPhone is a screen that connects directly to Nova on your Mac. There is no cloud server in between. The messages, photos and files, recordings and location your iPhone sends go only to your Mac.",
+          "The app asks for these permissions: microphone and speech recognition (for dictation, recognized on the device), camera (the pairing QR code, photos and video), local network (to find your Mac), and location while in use (nearby places and directions).",
+        ],
+      },
+      {
+        h: "Deleting and disconnecting",
+        p: [
+          "Conversations and data you delete stay in Recently Deleted for 30 days and are then removed permanently. Deleting the data folder removes everything Nova has stored.",
+          "You can disconnect a service in Nova's settings. You can also revoke Google access at any time in your Google account's security settings.",
+        ],
+      },
+      {
+        h: "Changes and contact",
+        p: [
+          "If this policy changes, we will update this page and its effective date.",
+          "Questions can go to {email}.",
+        ],
+      },
+    ],
   },
   footer: {
     privacy: "Privacy Policy",

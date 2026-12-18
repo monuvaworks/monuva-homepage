@@ -18,7 +18,7 @@ function fromHeader(header: string | null): Locale | undefined {
 }
 
 /** Pages that may be opened without a language, e.g. the privacy link given to app stores. */
-const bare = new Set(["/", "/privacy"]);
+const bare = new Set(["/", "/privacy", "/privacy/nova"]);
 
 // Every page lives under /<lang>. An address without one is sent to the visitor's language:
 // the one they picked in the switcher, else their browser's, else English.
@@ -38,4 +38,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/", "/privacy", "/:file([^/]+\\.(?:js|map|php|ico))"] };
+export const config = { matcher: ["/", "/privacy", "/privacy/nova", "/:file([^/]+\\.(?:js|map|php|ico))"] };
