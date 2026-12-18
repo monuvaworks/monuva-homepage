@@ -2,8 +2,10 @@ import Image from "next/image";
 import { Logo } from "./Logo";
 import { links, nav } from "@/lib/content";
 import type { Dict } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n/config";
 
-export default function Footer({ t }: { t: Dict["footer"] }) {
+// Links carry the language path, so they also work from pages other than the home page.
+export default function Footer({ t, locale }: { t: Dict["footer"]; locale: Locale }) {
   return (
     <footer className="border-t border-line" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
       <div className="gutter mx-auto grid max-w-[1400px] gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -20,7 +22,7 @@ export default function Footer({ t }: { t: Dict["footer"] }) {
           <p className="eyebrow mb-4">Explore</p>
           <ul className="grid gap-2.5 text-sm text-fg-2">
             {nav.map((n) => (
-              <li key={n.href}><a href={n.href} className="hover:text-fg">{n.label}</a></li>
+              <li key={n.href}><a href={`/${locale}${n.href}`} className="hover:text-fg">{n.label}</a></li>
             ))}
           </ul>
         </div>
@@ -36,7 +38,10 @@ export default function Footer({ t }: { t: Dict["footer"] }) {
       </div>
       <div className="gutter mx-auto flex max-w-[1400px] flex-col justify-between gap-3 border-t border-line py-6 text-xs text-fg-3 sm:flex-row">
         <p>© 2026 MONUVA. All rights reserved.</p>
-        <p className="font-mono">monuvaworks.com</p>
+        <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a href={`/${locale}/privacy`} className="hover:text-fg">{t.privacy}</a>
+          <span className="font-mono">monuvaworks.com</span>
+        </p>
       </div>
       <div aria-hidden="true" className="gutter pointer-events-none mx-auto max-w-[1400px] select-none pb-10 pt-4 opacity-[0.06]">
         <Image src="/brand/wordmark-white.png" alt="" width={1800} height={204} sizes="100vw" className="block h-auto w-full" />

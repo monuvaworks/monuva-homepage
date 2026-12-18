@@ -17,12 +17,16 @@ function fromHeader(header: string | null): Locale | undefined {
   return ranked.map((e) => e.lang).find(hasLocale);
 }
 
-// Every page lives under /<lang>. Only "/" has no language, so send it to the visitor's:
+/** Pages that may be opened without a language, e.g. the privacy link given to app stores. */
+const bare = new Set(["/", "/privacy"]);
+
+// Every page lives under /<lang>. An address without one is sent to the visitor's language:
 // the one they picked in the switcher, else their browser's, else English.
 export function proxy(request: NextRequest) {
   // Probes for files this site never serves (/sw.js from a stale service worker, /favicon.ico, /wp-login.php
   // from bots). Answer here so they don't reach app/[lang] as if "sw.js" were a language.
-  if (request.nextUrl.pathname !== "/") return new NextResponse(null, { status: 404 });
+  const { pathname } = request.nextUrl;
+  if (!bare.has(pathname)) return new NextResponse(null, { status: 404 });
 
   const saved = request.cookies.get(localeCookie)?.value;
   const locale =
@@ -30,8 +34,8 @@ export function proxy(request: NextRequest) {
     fromHeader(request.headers.get("accept-language")) ??
     fallbackLocale;
   const url = request.nextUrl.clone();
-  url.pathname = `/${locale}`;
+  url.pathname = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/", "/:file([^/]+\\.(?:js|map|php|ico))"] };
+export const config = { matcher: ["/", "/privacy", "/:file([^/]+\\.(?:js|map|php|ico))"] };

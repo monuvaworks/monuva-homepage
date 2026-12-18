@@ -30,7 +30,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Process t={t.process} />
         <Contact t={t.contact} inquiry={t.inquiry} />
       </main>
-      <Footer t={t.footer} />
+      <Footer t={t.footer} locale={lang} />
     </>
   );
 }

@@ -197,7 +197,50 @@ const en: Dict = {
     fallback: "If your mail app didn't open, copy the address above and write to {email} directly.",
     mail: { subject: "[MONUVA collaboration]", tbd: "Not decided" },
   },
+  privacy: {
+    title: "Privacy Policy",
+    updated: "Effective December 18, 2026",
+    intro:
+      "This page explains how monuvaworks.com, the website run by MONUVA, handles visitor information. In short: there are no accounts here, and we don't track visitors.",
+    sections: [
+      {
+        h: "What we don't collect",
+        p: ["This site has no sign-up, login or payments. It uses no analytics and no advertising trackers."],
+      },
+      {
+        h: "What is stored in your browser",
+        p: [
+          "If you switch languages, one cookie (lang) remembers your choice for one year. It holds a language code only and nothing that identifies you.",
+        ],
+      },
+      {
+        h: "When you contact us",
+        p: [
+          "The collaboration form hands what you write to your own mail app. It is not sent to or stored on our servers.",
+          "When you email us, we receive your address and what you wrote. We use it only to reply. If you want it deleted, write to the address below.",
+        ],
+      },
+      {
+        h: "Other services",
+        p: [
+          "This site is hosted on Vercel. Basic access records, such as your IP address, may be kept on Vercel's servers when you visit.",
+          "Videos load from YouTube (youtube-nocookie.com) only when you press play. Once a video plays, Google's privacy policy applies.",
+          "Links to YouTube, Roblox and GitHub take you to those services, and their own policies apply from there.",
+        ],
+      },
+      {
+        h: "Changes and contact",
+        p: [
+          "If this policy changes, we will update this page and its effective date.",
+          "Questions can go to {email}.",
+        ],
+      },
+    ],
+    back: "Home",
+    languages: "Read in another language",
+  },
   footer: {
+    privacy: "Privacy Policy",
     motto: "Building a better world with imagination and technology.",
     roblox: "Roblox — Lantern Keepers",
   },
